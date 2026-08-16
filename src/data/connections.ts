@@ -1,0 +1,121 @@
+import { Connection, Conversation, AppNotification } from '../types';
+
+export const connections: Connection[] = [
+  {
+    id: 'conn-1',
+    entrepreneurId: 'e-zandile',
+    sponsorId: 's-wib',
+    initiator: 'sponsor',
+    status: 'accepted',
+    date: 'Today',
+  },
+  {
+    id: 'conn-2',
+    entrepreneurId: 'e-amahle',
+    sponsorId: 's-wib',
+    initiator: 'sponsor',
+    status: 'pending',
+    date: 'Yesterday',
+  },
+];
+
+export const conversations: Conversation[] = [
+  {
+    connectionId: 'conn-1',
+    entrepreneurId: 'e-zandile',
+    sponsorId: 's-wib',
+    messages: [
+      {
+        id: 'm-1',
+        connectionId: 'conn-1',
+        sender: 'sponsor',
+        text: "Hi Zandile! We'd love to learn more about your Mobile Car Wash business.",
+        timestamp: '09:41',
+        read: true,
+      },
+      {
+        id: 'm-2',
+        connectionId: 'conn-1',
+        sender: 'entrepreneur',
+        text: "Thank you! I'd love to discuss the opportunity.",
+        timestamp: '09:45',
+        read: true,
+      },
+      {
+        id: 'm-3',
+        connectionId: 'conn-1',
+        sender: 'sponsor',
+        text: "We're really interested in how our R50,000 funding could support your equipment. Let's schedule a call this week?",
+        timestamp: '10:02',
+        read: false,
+      },
+    ],
+  },
+];
+
+export const notifications: AppNotification[] = [
+  {
+    id: 'n-1',
+    title: "You're Sponsor Ready!",
+    body: 'Congratulations Zandile! Your profile is now discoverable to eligible sponsors on Sakhisane.',
+    icon: '🎓',
+    read: false,
+    date: 'Today',
+    targetRole: 'entrepreneur',
+    type: 'SPONSOR_READY',
+  },
+  {
+    id: 'n-2',
+    title: 'New sponsor match',
+    body: 'You have a new sponsor match: Women in Business Accelerator (92% compatibility).',
+    icon: '🎯',
+    read: false,
+    date: 'Today',
+    targetRole: 'entrepreneur',
+    type: 'NEW_MATCH',
+  },
+  {
+    id: 'n-3',
+    title: 'Connection request',
+    body: 'Women in Business Accelerator wants to connect with you.',
+    icon: '🤝',
+    read: false,
+    date: 'Today',
+    targetRole: 'entrepreneur',
+    type: 'CONNECTION_REQUEST',
+    connectionId: 'conn-2',
+  },
+  {
+    id: 'n-4',
+    title: 'New message',
+    body: 'You have a new message from Women in Business Accelerator.',
+    icon: '💬',
+    read: false,
+    date: 'Today',
+    targetRole: 'entrepreneur',
+    type: 'NEW_MESSAGE',
+    connectionId: 'conn-1',
+  },
+  {
+    id: 'n-5',
+    title: 'New Sponsor Ready entrepreneur',
+    body: 'Zandile M. is now Sponsor Ready with a Mobile Car Wash in Khayelitsha.',
+    icon: '🎓',
+    read: false,
+    date: 'Today',
+    targetRole: 'sponsor',
+    type: 'SPONSOR_READY',
+    entrepreneurId: 'e-zandile',
+  },
+  {
+    id: 'n-6',
+    title: 'New AI match',
+    body: 'You have a new 92% match: Zandile M., Mobile Car Wash.',
+    icon: '🎯',
+    read: false,
+    date: 'Today',
+    targetRole: 'sponsor',
+    type: 'NEW_MATCH',
+    entrepreneurId: 'e-zandile',
+  },
+];
